@@ -35,24 +35,27 @@ void	print_actions(int i, int n, int fd, t_info *info)
 	}
 }
 
-void	print_bench(double disorder, int fd, t_info *info)
+static void	print_strategy(int fd, t_info *info)
 {
-	int	strategy;
 	static const char	*op[] = {"/ O(n²)", "/ O(n√n)", "/ O(n log n)"};
 
-	strategy = info->strategy;
-	write(fd, "[bench] ", 8);
-	write(fd, "disorder:  ", 11);
-	print_disorder(disorder, fd);
 	write(fd, "[bench] ", 8);
 	write(fd, "strategy:  ", 11);
-	ft_putstr_fd(strategy_name(strategy), fd);
-	if (strategy == strat_adaptive)
+	ft_putstr_fd(strategy_name(info->strategy), fd);
+	if (info->strategy == strat_adaptive)
 	{
 		write(fd, "  ", 2);
 		ft_putstr_fd(op[info->adaptive_choice], fd);
 	}
 	write(fd, "\n", 1);
+}
+
+void	print_bench(double disorder, int fd, t_info *info)
+{
+	write(fd, "[bench] ", 8);
+	write(fd, "disorder:  ", 11);
+	print_disorder(disorder, fd);
+	print_strategy(fd, info);
 	write(fd, "[bench] ", 8);
 	write(fd, "total_ops:  ", 12);
 	ft_putnbr_fd(count_total(info), fd);
@@ -64,4 +67,3 @@ void	print_bench(double disorder, int fd, t_info *info)
 	print_actions(5, 11, fd, info);
 	write(fd, "\n", 1);
 }
-

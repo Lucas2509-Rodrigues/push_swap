@@ -20,9 +20,8 @@
 void	ss(t_info *info)
 {
 	int	la;
-	int lb;
-	la = 0;
-	lb = 0;
+	int	lb;
+
 	la = swap(&(info->a));
 	lb = swap(&(info->b));
 	if (!la && !lb)
@@ -34,9 +33,8 @@ void	ss(t_info *info)
 void	rr(t_info *info)
 {
 	int	la;
-	int lb;
-	la = 0;
-	lb = 0;
+	int	lb;
+
 	la = rotate(&(info->a));
 	lb = rotate(&(info->b));
 	if (!la && !lb)
@@ -48,9 +46,7 @@ void	rr(t_info *info)
 void	rrr(t_info *info)
 {
 	int	la;
-	int lb;
-	la = 0;
-	lb = 0;	
+	int	lb;
 
 	la = reverse_rotate(&(info->a));
 	lb = reverse_rotate(&(info->b));

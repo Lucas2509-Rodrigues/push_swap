@@ -12,10 +12,9 @@
 
 #include "push_swap.h"
 
-
 void	assign_rank(t_info *info)
 {
-	int	i;
+	int		i;
 	t_node	*target;
 	t_node	*compare;
 

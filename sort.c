@@ -18,8 +18,6 @@
 
 void	set_adaptive_strategy(t_info *info)
 {
-	
-	
 	if (info->disorder < 0.2)
 	{
 		info->adaptive_choice = strat_simple;
@@ -30,12 +28,13 @@ void	set_adaptive_strategy(t_info *info)
 		info->adaptive_choice = strat_medium;
 		sort_medium(info);
 	}
-	/*else
+	else
 	{
 		info->adaptive_choice = strat_complex;
 		sort_complex(info);
-	}*/
+	}
 }
+
 void	solve(t_info *info)
 {
 	if (is_sorted(info->a))
@@ -46,9 +45,8 @@ void	solve(t_info *info)
 		sort_medium(info);
 	else if (info->strategy == strat_adaptive)
 		set_adaptive_strategy(info);
-	/*else if (info->strategy == strat_complex)
+	else if (info->strategy == strat_complex)
 		sort_complex(info);
-	*/
 }
 
 /*
@@ -79,12 +77,12 @@ void	sort_simple(t_info *info)
 {
 	t_node	*min;
 	int		index;
-	
+
 	if (stack_size(info->a) == 2)
 	{
 		sa(info);
 		return ;
-	}		
+	}
 	index = 0;
 	while (stack_size(info->a) > 3)
 	{

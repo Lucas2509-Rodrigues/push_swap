@@ -59,10 +59,10 @@ int	ft_strcmp(char *s1, char *s2)
 	return (s1[i] - s2[i]);
 }
 
-void     ft_bzero(void *s, size_t n)
+void	ft_bzero(void *s, size_t n)
 {
-	size_t i;
-	unsigned char *ptr;
+	size_t			i;
+	unsigned char	*ptr;
 
 	ptr = (unsigned char *)s;
 	i = 0;
@@ -73,21 +73,14 @@ void     ft_bzero(void *s, size_t n)
 	}
 }
 
-int	 ft_is_digit(int c)
+int	ft_sqrt(int nb)
 {
-	if (c >= '0' && c <= '9')
-		return (1);
-	return (0);
-}
+	int	i;
 
-int     ft_sqrt(int nb)
-{
-        int     i;
-
-        if (nb <= 0)
-                return (0);
-        i = 1;
-        while ((long)(i + 1) * (i + 1) <= nb)
-                i++;
-        return (i);
+	if (nb <= 0)
+		return (0);
+	i = 1;
+	while ((long)(i + 1) * (i + 1) <= nb)
+		i++;
+	return (i);
 }

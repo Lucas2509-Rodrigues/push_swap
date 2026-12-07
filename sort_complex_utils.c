@@ -1,70 +1,90 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   sort_complex_utils.c                               :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: gvillela <gvillela@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/07 10:00:00 by gvillela          #+#    #+#             */
+/*   Updated: 2026/12/07 22:29:16 by lucas            ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
-static void	sort_three_a(t_data *data)
+/*
+** Sorts the 3 nodes on top of A (ascending) without touching what is below.
+*/
+static void	sort_three_a(t_info *info)
 {
-	t_stack	*a;
-
-	a = &data->a;
-	if (a->head->rank > a->head->next->rank)
-		ft_sa(data);
-	if (a->head->next->rank > a->head->next->next->rank)
+	if (info->a->rank > info->a->next->rank)
+		sa(info);
+	if (info->a->next->rank > info->a->next->next->rank)
 	{
-		ft_ra(data);
-		ft_sa(data);
-		ft_rra(data);
+		ra(info);
+		sa(info);
+		rra(info);
 	}
-	if (a->head->rank > a->head->next->rank)
-		ft_sa(data);
+	if (info->a->rank > info->a->next->rank)
+		sa(info);
 }
 
-int	sort_base_a(t_data *data, int len)
+/*
+** Base case for A: handles chunks of up to 3 nodes.
+** Returns 1 if the chunk was handled, 0 if it is still too big.
+*/
+int	sort_base_a(t_info *info, int len)
 {
 	if (len > 3)
 		return (0);
 	if (len == 2)
 	{
-		if (data->a.head->rank > data->a.head->next->rank)
-			ft_sa(data);
+		if (info->a->rank > info->a->next->rank)
+			sa(info);
 	}
 	else if (len == 3)
-		sort_three_a(data);
+		sort_three_a(info);
 	return (1);
 }
 
-static void	sort_three_b(t_data *data)
+/*
+** Sorts the 3 nodes on top of B (descending) and sends them back to A.
+*/
+static void	sort_three_b(t_info *info)
 {
-	t_stack	*b;
-
-	b = &data->b;
-	if (b->head->rank < b->head->next->rank)
-		ft_sb(data);
-	if (b->head->next->rank < b->head->next->next->rank)
+	if (info->b->rank < info->b->next->rank)
+		sb(info);
+	if (info->b->next->rank < info->b->next->next->rank)
 	{
-		ft_rb(data);
-		ft_sb(data);
-		ft_rrb(data);
+		rb(info);
+		sb(info);
+		rrb(info);
 	}
-	if (b->head->rank < b->head->next->rank)
-		ft_sb(data);
-	ft_pa(data);
-	ft_pa(data);
-	ft_pa(data);
+	if (info->b->rank < info->b->next->rank)
+		sb(info);
+	pa(info);
+	pa(info);
+	pa(info);
 }
 
-int	sort_base_b(t_data *data, int len)
+/*
+** Base case for B: sends chunks of up to 3 nodes back to A in order.
+** Returns 1 if the chunk was handled, 0 if it is still too big.
+*/
+int	sort_base_b(t_info *info, int len)
 {
 	if (len > 3)
 		return (0);
 	if (len == 1)
-		ft_pa(data);
+		pa(info);
 	else if (len == 2)
 	{
-		if (data->b.head->rank < data->b.head->next->rank)
-			ft_sb(data);
-		ft_pa(data);
-		ft_pa(data);
+		if (info->b->rank < info->b->next->rank)
+			sb(info);
+		pa(info);
+		pa(info);
 	}
 	else if (len == 3)
-		sort_three_b(data);
+		sort_three_b(info);
 	return (1);
 }

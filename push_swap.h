@@ -6,7 +6,7 @@
 /*   By: lucas <lucas@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 11:47:24 by lurodri2          #+#    #+#             */
-/*   Updated: 2026/12/04 14:21:51 by lucas            ###   ########.fr       */
+/*   Updated: 2026/12/07 23:00:23 by lucas            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,6 @@
 # include <unistd.h>
 # include <stdlib.h>
 # include <limits.h>
-# include <stdio.h>
 
 /* ************************************************************************** */
 /*                               DATA STRUCTURES                              */
@@ -164,7 +163,17 @@ void		solve(t_info *info);
 void		sort_three(t_info *info);
 void		sort_simple(t_info *info);
 void		sort_medium(t_info *info);
-void 		assign_rank(t_info *info);
+void		assign_rank(t_info *info);
+
+/* ************************************************************************** */
+/*                     sort_complex*.c - COMPLEX STRATEGY (quicksort)         */
+/* ************************************************************************** */
+
+void		sort_complex(t_info *info);
+void		quicksort_a(t_info *info, int len);
+void		quicksort_b(t_info *info, int len);
+int			sort_base_a(t_info *info, int len);
+int			sort_base_b(t_info *info, int len);
 
 /* ************************************************************************** */
 /*                     utils.c - GENERIC HELPERS                              */
@@ -173,8 +182,8 @@ void 		assign_rank(t_info *info);
 void		ft_putstr_fd(const char *s, int fd);
 void		ft_putnbr_fd(int n, int fd);
 int			ft_strcmp(char *s1, char *s2);
-int    		ft_sqrt(int n);
-void    	ft_bzero(void *s, size_t n);
+int			ft_sqrt(int n);
+void		ft_bzero(void *s, size_t n);
 
 /* ************************************************************************** */
 /*                     bench_utils.c - BENCH HELPERS                          */
@@ -193,11 +202,5 @@ void		print_action(int action, int fd);
 void		print_disorder(double disorder, int fd);
 void		print_actions(int i, int n, int fd, t_info *info);
 void		print_bench(double disorder, int fd, t_info *info);
-
-/* ************************************************************************** */
-/*                     debug.c - DEBUG ONLY (remove before submitting)        */
-/* ************************************************************************** */
-
-void		print_stack(t_info *info);
 
 #endif

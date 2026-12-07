@@ -85,20 +85,19 @@ static void	push_back_to_a(t_info *info)
 void	sort_medium(t_info *info)
 {
 	int	range;
-	
+
 	if (stack_size(info->a) == 2)
 	{
 		sa(info);
 		return ;
-	}		
+	}
 	else if (stack_size(info->a) == 3)
 	{
 		sort_three(info);
 		return ;
 	}
-
 	if (stack_size(info->a) <= 16)
-	{	
+	{
 		sort_simple(info);
 		return ;
 	}
@@ -109,4 +108,3 @@ void	sort_medium(t_info *info)
 	push_chunks_to_b(info, range);
 	push_back_to_a(info);
 }
-

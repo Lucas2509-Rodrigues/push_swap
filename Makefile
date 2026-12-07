@@ -15,9 +15,10 @@ SRCS	= main.c \
 		  sort.c \
 		  sort_medium.c \
 		  medium_utils.c \
+		  sort_complex.c \
+		  sort_complex_utils.c \
 		  utils.c \
 		  bench_utils.c \
-		  debug.c \
 		  print_bench.c
 
 OBJS	= $(SRCS:.c=.o)

@@ -6,7 +6,7 @@
 /*   By: lucas <lucas@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 10:57:14 by gvillela          #+#    #+#             */
-/*   Updated: 2026/12/04 16:04:13 by lucas            ###   ########.fr       */
+/*   Updated: 2026/12/07 13:07:57 by lucas            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,7 +86,7 @@ void	sort_medium(t_info *info)
 {
 	int	range;
 	
-	else if (stack_size(info->a) == 2)
+	if (stack_size(info->a) == 2)
 	{
 		sa(info);
 		return ;

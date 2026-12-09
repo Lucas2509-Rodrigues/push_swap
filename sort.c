@@ -14,25 +14,24 @@
 
 /*
 ** Chooses the sorting strategy based on the disorder value.
+** Stacks of 5 nodes or fewer always use the simple sort: for such a
+** small, constant n every class costs O(1) operations, and it gives the
+** shortest sequence (at most 2 operations for 3 nodes, 10 for 5).
 */
-
-void	set_adaptive_strategy(t_info *info)
+static void	set_adaptive_strategy(t_info *info)
 {
 	if (info->disorder < 0.2)
-	{
 		info->adaptive_choice = strat_simple;
-		sort_simple(info);
-	}
 	else if (info->disorder < 0.5)
-	{
 		info->adaptive_choice = strat_medium;
-		sort_medium(info);
-	}
 	else
-	{
 		info->adaptive_choice = strat_complex;
+	if (stack_size(info->a) <= 5 || info->adaptive_choice == strat_simple)
+		sort_simple(info);
+	else if (info->adaptive_choice == strat_medium)
+		sort_medium(info);
+	else
 		sort_complex(info);
-	}
 }
 
 void	solve(t_info *info)

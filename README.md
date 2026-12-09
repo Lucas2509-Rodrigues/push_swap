@@ -181,6 +181,12 @@ are and mapped each regime to the strategy of the matching class, so the
 complexity arguments above apply directly. The `--bench` report shows which
 class the adaptive strategy ended up using.
 
+**Small inputs:** when stack `a` has 5 numbers or fewer, the adaptive strategy
+always runs the simple sort, whatever the regime. For a constant `n` every
+class costs O(1) operations, and the simple sort gives the shortest sequences
+here: at most 2 operations for 3 numbers and 10 for 5 (the quicksort could
+need 5 and 14). `--bench` still reports the class of the measured regime.
+
 ### Measured results
 
 Average number of operations on random inputs, checked with `checker_linux`:
@@ -190,7 +196,7 @@ Average number of operations on random inputs, checked with `checker_linux`:
 | `--simple` | ~1450 | — |
 | `--medium` | ~575 | ~5070 |
 | `--complex` | ~760 | ~5575 |
-| `--adaptive` | ~645 | ~5360 |
+| `--adaptive` | ~665 | ~5310 |
 
 ## Tests for the evaluation
 
@@ -290,7 +296,7 @@ ARG=$(seq 100 -1 1 | tr '\n' ' ')
 ./push_swap 42                  # nothing
 ./push_swap 1 2 3               # nothing
 ./push_swap 2 1 3               # sa
-ARG="4 67 3 87 23"; ./push_swap $ARG | ./checker_linux $ARG
+ARG="4 67 3 87 23"; ./push_swap $ARG | ./checker_linux $ARG   # 9 operations
 ARG="5 4 3 2 1"; ./push_swap --simple $ARG | ./checker_linux $ARG
 ```
 

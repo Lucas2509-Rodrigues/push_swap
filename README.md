@@ -99,7 +99,7 @@ without caring about the actual numbers. See `assign_rank()` in
 
 ### Simple — selection sort, O(n²)
 
-Files: `sort.c` (`sort_simple`, `sort_three`).
+Files: `sort_simple.c` (`sort_simple`), `sort.c` (`sort_three`, `sort_small`).
 
 1. While `a` has more than 3 elements, find the minimum, bring it to the top
    by the shortest direction (`ra` or `rra`) and `pb` it.
@@ -127,8 +127,8 @@ Files: `sort_medium.c`, `medium_utils.c`.
 3. While `b` is not empty, find the biggest rank in `b`, bring it to the top
    by the shortest direction (`rb` or `rrb`) and `pa` it.
 
-Inputs of 16 elements or fewer are delegated to the simple algorithm, which is
-cheaper at that size.
+Inputs of 5 elements or fewer are delegated to `sort_small` (the same
+selection sort as the simple algorithm), which is cheaper at that size.
 
 **Why:** it gave the lowest operation counts of the three on random inputs of
 100 and 500 numbers.
@@ -153,7 +153,8 @@ Two mutually recursive functions sort "the `len` elements on top" of a stack:
   sorts them there with `quicksort_a`, then deals with what stayed in `b`.
 
 Chunks of 3 elements or fewer are sorted directly (`sort_base_a`,
-`sort_base_b`).
+`sort_base_b`). Whole inputs of 5 elements or fewer are delegated to
+`sort_small`, which is cheaper at that size.
 
 **Why:** the ranks inside a chunk are always consecutive, so
 `(min + max) / 2` is the exact median. The classic quicksort worst case (a bad
@@ -181,11 +182,12 @@ are and mapped each regime to the strategy of the matching class, so the
 complexity arguments above apply directly. The `--bench` report shows which
 class the adaptive strategy ended up using.
 
-**Small inputs:** when stack `a` has 5 numbers or fewer, the adaptive strategy
-always runs the simple sort, whatever the regime. For a constant `n` every
-class costs O(1) operations, and the simple sort gives the shortest sequences
-here: at most 2 operations for 3 numbers and 10 for 5 (the quicksort could
-need 5 and 14). `--bench` still reports the class of the measured regime.
+**Small inputs:** the adaptive strategy always picks the regime by disorder,
+and `--bench` reports the class of that regime. When stack `a` has 5 numbers
+or fewer, the medium and complex strategies hand the stack to `sort_small`
+(a selection sort). For a constant `n` every class costs O(1) operations, so
+the claimed class still holds, and this gives the shortest sequences: at most
+2 operations for 3 numbers and 10 for 5 (the quicksort could need 5 and 14).
 
 ### Measured results
 
@@ -193,10 +195,10 @@ Average number of operations on random inputs, checked with `checker_linux`:
 
 | Strategy | 100 numbers | 500 numbers |
 |---|---|---|
-| `--simple` | ~1450 | — |
-| `--medium` | ~575 | ~5070 |
-| `--complex` | ~760 | ~5575 |
-| `--adaptive` | ~665 | ~5310 |
+| `--simple` | ~1480 | — |
+| `--medium` | ~590 | ~5085 |
+| `--complex` | ~755 | ~5570 |
+| `--adaptive` | ~695 | ~5220 |
 
 ## Tests for the evaluation
 

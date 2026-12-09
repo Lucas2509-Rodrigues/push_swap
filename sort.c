@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sort.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lucas <lucas@student.42.fr>                +#+  +:+       +#+        */
+/*   By: lurodri2, gvillela                         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/20 15:01:00 by lucas             #+#    #+#             */
-/*   Updated: 2026/12/04 16:07:52 by lucas            ###   ########.fr       */
+/*   Created: 2026/11/20 15:01:00 by lurodri2          #+#    #+#             */
+/*   Updated: 2026/12/09 14:43:07 by lurodri2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ static void	set_adaptive_strategy(t_info *info)
 		info->adaptive_choice = strat_medium;
 	else
 		info->adaptive_choice = strat_complex;
-	if (stack_size(info->a) <= 5 || info->adaptive_choice == strat_simple)
+	if (info->adaptive_choice == strat_simple)
 		sort_simple(info);
 	else if (info->adaptive_choice == strat_medium)
 		sort_medium(info);
@@ -42,10 +42,10 @@ void	solve(t_info *info)
 		sort_simple(info);
 	else if (info->strategy == strat_medium)
 		sort_medium(info);
-	else if (info->strategy == strat_adaptive)
-		set_adaptive_strategy(info);
 	else if (info->strategy == strat_complex)
 		sort_complex(info);
+	else if (info->strategy == strat_adaptive)
+		set_adaptive_strategy(info);
 }
 
 /*
@@ -72,7 +72,7 @@ void	sort_three(t_info *info)
 ** the shortest direction (ra or rra) and push it to b.
 ** Then sort the last 3 and push everything back to a.
 */
-void	sort_simple(t_info *info)
+void	sort_small(t_info *info)
 {
 	t_node	*min;
 	int		index;

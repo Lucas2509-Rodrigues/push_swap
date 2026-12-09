@@ -13,6 +13,7 @@ SRCS	= main.c \
 		  actions_b.c \
 		  actions_both.c \
 		  sort.c \
+		  sort_simple.c \
 		  sort_medium.c \
 		  medium_utils.c \
 		  sort_complex.c \

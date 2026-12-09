@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lucas <lucas@student.42.fr>                +#+  +:+       +#+        */
+/*   By: lurodri2, gvillela                         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 11:47:24 by lurodri2          #+#    #+#             */
-/*   Updated: 2026/12/07 23:00:23 by lucas            ###   ########.fr       */
+/*   Updated: 2026/12/09 14:42:07 by lurodri2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -164,6 +164,7 @@ void		sort_three(t_info *info);
 void		sort_simple(t_info *info);
 void		sort_medium(t_info *info);
 void		assign_rank(t_info *info);
+void		sort_small(t_info *info);
 
 /* ************************************************************************** */
 /*                     sort_complex*.c - COMPLEX STRATEGY (quicksort)         */
@@ -202,5 +203,4 @@ void		print_action(int action, int fd);
 void		print_disorder(double disorder, int fd);
 void		print_actions(int i, int n, int fd, t_info *info);
 void		print_bench(double disorder, int fd, t_info *info);
-
 #endif

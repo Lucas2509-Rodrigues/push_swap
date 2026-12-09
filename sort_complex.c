@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sort_complex.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: gvillela <gvillela@student.42.fr>          +#+  +:+       +#+        */
+/*   By: lurodri2, gvillela                         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 10:00:00 by gvillela          #+#    #+#             */
-/*   Updated: 2026/12/07 22:29:16 by lucas            ###   ########.fr       */
+/*   Updated: 2026/12/09 14:41:25 by lurodri2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -121,6 +121,11 @@ void	quicksort_a(t_info *info, int len)
 */
 void	sort_complex(t_info *info)
 {
+	if (stack_size(info->a) <= 5)
+	{
+		sort_small(info);
+		return ;
+	}
 	assign_rank(info);
 	quicksort_a(info, stack_size(info->a));
 }

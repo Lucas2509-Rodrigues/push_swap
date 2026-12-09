@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sort_medium.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lucas <lucas@student.42.fr>                +#+  +:+       +#+        */
+/*   By: lurodri2, gvillela                         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 10:57:14 by gvillela          #+#    #+#             */
-/*   Updated: 2026/12/07 13:07:57 by lucas            ###   ########.fr       */
+/*   Updated: 2026/12/09 14:41:19 by lurodri2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,19 +86,9 @@ void	sort_medium(t_info *info)
 {
 	int	range;
 
-	if (stack_size(info->a) == 2)
+	if (stack_size(info->a) <= 5)
 	{
-		sa(info);
-		return ;
-	}
-	else if (stack_size(info->a) == 3)
-	{
-		sort_three(info);
-		return ;
-	}
-	if (stack_size(info->a) <= 16)
-	{
-		sort_simple(info);
+		sort_small(info);
 		return ;
 	}
 	assign_rank(info);

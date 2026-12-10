@@ -6,7 +6,7 @@
 /*   By: lurodri2, gvillela                         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 10:00:00 by gvillela          #+#    #+#             */
-/*   Updated: 2026/12/09 14:41:25 by lurodri2         ###   ########.fr       */
+/*   Updated: 2026/12/10 11:15:00 by lurodri2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -121,11 +121,6 @@ void	quicksort_a(t_info *info, int len)
 */
 void	sort_complex(t_info *info)
 {
-	if (stack_size(info->a) <= 5)
-	{
-		sort_small(info);
-		return ;
-	}
 	assign_rank(info);
 	quicksort_a(info, stack_size(info->a));
 }

@@ -6,7 +6,7 @@
 /*   By: lurodri2, gvillela                         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 10:57:14 by gvillela          #+#    #+#             */
-/*   Updated: 2026/12/09 14:41:19 by lurodri2         ###   ########.fr       */
+/*   Updated: 2026/12/10 11:15:00 by lurodri2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,17 +15,19 @@
 static void	push_chunks_to_b(t_info *info, int range)
 {
 	int	i;
+	int	limit;
 
 	i = 0;
-	while (stack_size(info->a) > 0)
+	limit = stack_size(info->a) - 3;
+	while (stack_size(info->a) > 3)
 	{
-		if (info->a->rank <= i)
+		if (info->a->rank < limit && info->a->rank <= i)
 		{
 			pb(info);
 			rb(info);
 			i++;
 		}
-		else if (info->a->rank <= i + range)
+		else if (info->a->rank < limit && info->a->rank <= i + range)
 		{
 			pb(info);
 			i++;
@@ -33,6 +35,7 @@ static void	push_chunks_to_b(t_info *info, int range)
 		else
 			ra(info);
 	}
+	sort_three(info);
 }
 
 static int	find_rank_pos(t_info *info, int target_rank)
@@ -86,11 +89,6 @@ void	sort_medium(t_info *info)
 {
 	int	range;
 
-	if (stack_size(info->a) <= 5)
-	{
-		sort_small(info);
-		return ;
-	}
 	assign_rank(info);
 	range = ft_sqrt(stack_size(info->a));
 	if (stack_size(info->a) >= 100)

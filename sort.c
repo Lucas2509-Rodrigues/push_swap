@@ -6,7 +6,7 @@
 /*   By: lurodri2, gvillela                         +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 15:01:00 by lurodri2          #+#    #+#             */
-/*   Updated: 2026/12/09 14:43:07 by lurodri2         ###   ########.fr       */
+/*   Updated: 2026/12/10 11:15:00 by lurodri2         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,10 @@
 
 /*
 ** Chooses the sorting strategy based on the disorder value.
-** Stacks of 5 nodes or fewer end up in a selection sort anyway (medium
-** and complex hand them to sort_small): for such a small, constant n
-** every class costs O(1) operations.
+** Stacks of 5 nodes or fewer go to sort_small (solve does it before
+** this), except with --medium, which keeps the 3 biggest in a and sorts
+** them with sort_three: for such a small, constant n every class costs
+** O(1) operations.
 */
 static void	set_adaptive_strategy(t_info *info)
 {
